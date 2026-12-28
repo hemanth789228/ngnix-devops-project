@@ -1,7 +1,7 @@
 services:
   ngnix:
     build:
-    container_name: nginix-devops
+    container_name: nginix_devops
     ports: 
       - "8080:80"
     restart: unless-stopped
