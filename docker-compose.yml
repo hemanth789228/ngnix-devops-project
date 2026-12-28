@@ -1,6 +1,6 @@
 services:
   ngnix:
-    build:
+    build: .
     container_name: nginix_devops
     ports: 
       - "8080:80"
