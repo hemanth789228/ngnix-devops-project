@@ -1,4 +1,4 @@
-from ngnix:alpine
-copy index.html /usr/share/ngnix/html
-copy ngnix.conf /etc/ngnix/ngnix.conf
-expose 80
+FROM ngnix:alpine
+COPY index.html /usr/share/ngnix/html
+COPY ngnix.conf /etc/ngnix/ngnix.conf
+EXPOSE 80
