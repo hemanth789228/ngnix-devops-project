@@ -4,12 +4,18 @@ services:
       context: ./frontend
       dockerfile: dockerfile
     container_name: nginx_devops_frontend
-  reverse-proxy:
+  backend:
     build:
       context: ./backend
+      dockerfile: dockerfile
+    container_name: nginx_devops_backend
+  reverse-proxy:
+    build:
+      context: ./reverseproxy
       dockerfile: dockerfile
     container_name: nginx_devops_reverse_proxy
     ports: 
         - "127.0.0.1:8081:80"
     depends_on:
         - frontend
+        - backend

@@ -1,20 +1,100 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>NGINX DevOps Project</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
             text-align: center;
             background: #f4f6f8;
-            padding-top: 100px;
+            padding: 100px 20px 20px;
         }
-        h1 { color: #009639; }
+
+        h1 {
+            color: #009639;
+        }
+
+        button {
+            background-color: #009639;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #007a2f;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
     </style>
 </head>
+
 <body>
+
     <h1>Welcome to My NGINX DevOps Project!</h1>
+
     <h2>Deployed using Docker and Kubernetes</h2>
+
     <p>Learning AWS | Terraform | Docker | Kubernetes</p>
+
+    <hr>
+
+    <h2>Flask Backend API Integration</h2>
+
+    <p>Click the button below to communicate with the Flask backend.</p>
+
+    <button id="apiButton" onclick="callAPI()">
+        Call Flask API
+    </button>
+
+    <p id="result" role="status" aria-live="polite"></p>
+
+    <script>
+        async function callAPI() {
+            const result = document.getElementById("result");
+            const button = document.getElementById("apiButton");
+
+            button.disabled = true;
+            result.textContent = "Calling Flask API...";
+
+            try {
+                const response = await fetch("/api/");
+
+                if (!response.ok) {
+                    throw new Error(
+                        "API request failed: HTTP " + response.status
+                    );
+                }
+
+                const data = await response.json();
+
+                result.textContent = data.message;
+
+            } catch (error) {
+                result.textContent = "Error: " + error.message;
+
+            } finally {
+                button.disabled = false;
+            }
+        }
+    </script>
+
 </body>
 </html>
